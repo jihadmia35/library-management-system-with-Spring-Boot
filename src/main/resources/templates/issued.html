@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System - Issued Books</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50">
+<div class="flex h-screen overflow-hidden">
+    <aside class="w-64 bg-gray-800 text-white flex-shrink-0 flex flex-col justify-between">
+        <div class="p-6">
+            <div class="flex items-center space-x-3 mb-8">
+                <i class="fas fa-book-reader text-3xl text-blue-400"></i>
+                <h1 class="text-xl font-bold">Library System</h1>
+            </div>
+            <nav class="space-y-2">
+                <a href="/" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-700 transition">
+                    <i class="fas fa-home text-lg"></i><span class="font-medium">Dashboard</span>
+                </a>
+                <a href="/books" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-700 transition">
+                    <i class="fas fa-book text-lg"></i><span class="font-medium">Books</span>
+                </a>
+                <a href="/members" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-700 transition">
+                    <i class="fas fa-users text-lg"></i><span class="font-medium">Members</span>
+                </a>
+                <a href="/vendors" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-700 transition">
+                    <i class="fas fa-truck text-lg"></i><span class="font-medium">Vendors</span>
+                </a>
+                <a href="/issued" class="flex items-center space-x-3 px-4 py-3 rounded-lg bg-blue-600 hover:bg-gray-700 transition">
+                    <i class="fas fa-hand-holding text-lg"></i><span class="font-medium">Issued Books</span>
+                </a>
+            </nav>
+        </div>
+        <div class="p-6 border-t border-gray-700">
+            <a href="/logout" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-red-600 text-gray-300 hover:text-white transition">
+                <i class="fas fa-sign-out-alt text-lg w-6 text-center"></i>
+                <span class="font-medium">Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col overflow-hidden">
+        <header class="bg-white shadow-sm border-b px-6 py-4">
+            <h2 class="text-xl font-semibold text-gray-800">Issued Books</h2>
+        </header>
+
+        <main class="flex-1 overflow-y-auto p-6">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex justify-between items-center mb-6">
+                    <h1 class="text-3xl font-bold text-gray-800">Issued Books</h1>
+                    <button onclick="openIssueModal()" class="bg-yellow-600 hover:bg-yellow-700 text-white px-6 py-2 rounded-lg transition flex items-center space-x-2">
+                        <i class="fas fa-hand-holding"></i>
+                        <span>Issue Book</span>
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <table class="w-full">
+                        <thead class="bg-gray-100 border-b">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase">ID</th>
+                            <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase">Book</th>
+                            <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase">Member</th>
+                            <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase">Return Date</th>
+                            <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase">Status</th>
+                            <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase">Late Fee</th> <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase">Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200">
+                        <tr th:each="issue : ${issuedBooksList}"
+                            th:classappend="${issue.status == 'Overdue'} ? 'bg-red-50'">
+
+                            <td class="px-6 py-4 text-sm text-gray-900">#<span th:text="${issue.id}"></span></td>
+
+                            <td class="px-6 py-4 text-sm text-gray-900"><span th:text="${issue.books.title}"></span></td>
+
+                            <td class="px-6 py-4 text-sm text-gray-600"><span th:text="${issue.member.name}"></span></td>
+
+                            <td class="px-6 py-4 text-sm"
+                                th:classappend="${issue.status == 'Overdue'} ? 'text-red-600 font-bold'">
+                                <span th:text="${issue.return_due_date}"></span>
+                            </td>
+
+                            <td class="px-6 py-4 text-sm">
+                                <span th:text="${issue.status}" th:classappend="${issue.status == 'Overdue'} ? 'bg-red-100 text-red-800' : 'bg-yellow-100 text-yellow-800'" class="px-2 py-1 rounded text-xs"></span>
+                            </td>
+
+                            <td class="px-6 py-4 text-sm"
+                                th:classappend="${issue.lateFee > 0} ? 'text-red-600 font-bold'">
+                                <span th:text="${issue.lateFee}"></span>
+                            </td>
+
+                            <td class="px-6 py-4 text-sm">
+                                <form th:if="${issue.status != 'Returned'}" method="POST" th:action="@{/issued/return}">
+                                    <input type="hidden" name="issue_id" th:value="${issue.id}">
+                                    <button class="text-green-600 hover:text-green-800 transition">
+                                        <i class="fas fa-undo"></i> Return
+                                    </button>
+                                </form>
+
+                                <span th:if="${issue.status == 'Returned'}" class="text-gray-400 italic">✔ Returned</span>
+                            </td>
+                        </tr>
+
+<!--                        <tr class="bg-red-50 hover:bg-red-100">-->
+<!--                            <td class="px-6 py-4 text-sm text-gray-900">#502</td>-->
+<!--                            <td class="px-6 py-4 text-sm text-gray-900">Clean Code</td>-->
+<!--                            <td class="px-6 py-4 text-sm text-gray-600">John Doe</td>-->
+<!--                            <td class="px-6 py-4 text-sm text-red-600 font-bold">2025-11-10</td>-->
+<!--                            <td class="px-6 py-4 text-sm"><span class="bg-red-100 text-red-800 px-2 py-1 rounded text-xs">Overdue</span></td>-->
+<!--                            <td class="px-6 py-4 text-sm text-red-600 font-bold">$15.00</td>-->
+<!--                            <td class="px-6 py-4 text-sm">-->
+<!--                                <button class="text-green-600 hover:text-green-800 transition"><i class="fas fa-undo"></i> Return</button>-->
+<!--                            </td>-->
+<!--                        </tr>-->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<div id="issueModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div class="bg-white rounded-lg shadow-xl w-full max-w-md mx-4">
+        <div class="flex justify-between items-center p-6 border-b">
+            <h2 class="text-2xl font-bold text-gray-800">Issue Book</h2>
+            <button onclick="closeIssueModal()" class="text-gray-400 hover:text-gray-600"><i class="fas fa-times"></i></button>
+        </div>
+        <form class="p-6 space-y-4" method="POST" th:action="@{issued}">
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Select Book</label>
+                <select name="book_id" class="w-full px-4 py-2 border rounded-lg" required>
+                    <option value="">Select Book</option>
+                    <option th:each="book : ${booksList}"
+                            th:value="${book.getId}"
+                            th:text="${book.getTitle}">
+                    </option>
+                </select>
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Select Member</label>
+                <select name="member_id" class="w-full px-4 py-2 border rounded-lg" required>
+                    <option value="">Select Member</option>
+                    <option th:each="member : ${membersList}"
+                            th:value="${member.getId}"
+                            th:text="${member.getName}">
+                    </option>
+                </select>
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Return Date</label>
+                <input type="date" name="return_due_date" class="w-full px-4 py-2 border rounded-lg" required>
+            </div>
+
+            <button class="w-full bg-yellow-600 text-white py-2 rounded-lg">Issue</button>
+        </form>
+
+
+    </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

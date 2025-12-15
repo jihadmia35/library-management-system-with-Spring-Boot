@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gray-50">
+<div class="flex h-screen overflow-hidden">
+    <aside class="w-64 bg-gray-800 text-white flex-shrink-0 flex flex-col justify-between">
+        <div class="p-6">
+            <div class="flex items-center space-x-3 mb-8">
+                <i class="fas fa-book-reader text-3xl text-blue-400"></i>
+                <h1 class="text-xl font-bold">Library System</h1>
+            </div>
+            <nav class="space-y-2">
+                <a href="/" class="flex items-center space-x-3 px-4 py-3 rounded-lg bg-blue-600 hover:bg-gray-700 transition">
+                    <i class="fas fa-home text-lg w-6 text-center"></i><span class="font-medium">Dashboard</span>
+                </a>
+                <a href="/books" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-700 transition">
+                    <i class="fas fa-book text-lg w-6 text-center"></i><span class="font-medium">Books</span>
+                </a>
+                <a href="/members" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-700 transition">
+                    <i class="fas fa-users text-lg w-6 text-center"></i><span class="font-medium">Members</span>
+                </a>
+                <a href="/vendors" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-700 transition">
+                    <i class="fas fa-truck text-lg w-6 text-center"></i><span class="font-medium">Vendors</span>
+                </a>
+                <a href="/issued" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-700 transition">
+                    <i class="fas fa-hand-holding text-lg w-6 text-center"></i><span class="font-medium">Issued Books</span>
+                </a>
+            </nav>
+        </div>
+        <div class="p-6 border-t border-gray-700">
+            <a href="/logout" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-red-600 text-gray-300 hover:text-white transition">
+                <i class="fas fa-sign-out-alt text-lg w-6 text-center"></i>
+                <span class="font-medium">Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col overflow-hidden">
+        <header class="bg-white shadow-sm border-b px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">Welcome, <span th:text="${name}"></span> </h1>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-r from-blue-500 to-blue-600 rounded-full flex items-center justify-center shadow-lg">
+                        <i class="fas fa-user-shield text-white"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm font-semibold text-gray-800">Admin User</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-1 overflow-y-auto p-6">
+            <div class="max-w-7xl mx-auto">
+                <h1 class="text-3xl font-bold text-gray-800 mb-6 flex items-center">
+                    <i class="fas fa-chart-line mr-3 text-blue-600"></i> Dashboard Overview
+                </h1>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+
+                    <div class="bg-white rounded-xl shadow-sm p-6 border-l-4 border-blue-500 hover:shadow-md transition">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <p class="text-gray-500 text-sm font-bold uppercase">Total Books</p>
+                                <p class="text-3xl font-bold text-gray-800 mt-1" th:text="${stats.totalBooks}">0</p>
+                            </div>
+                            <div class="bg-blue-100 w-12 h-12 rounded-full flex items-center justify-center">
+                                <i class="fas fa-book text-blue-600 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-sm p-6 border-l-4 border-green-500 hover:shadow-md transition">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <p class="text-gray-500 text-sm font-bold uppercase">Members</p>
+                                <p class="text-3xl font-bold text-gray-800 mt-1" th:text="${stats.totalMembers}">0</p>
+                            </div>
+                            <div class="bg-green-100 w-12 h-12 rounded-full flex items-center justify-center">
+                                <i class="fas fa-users text-green-600 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-sm p-6 border-l-4 border-yellow-500 hover:shadow-md transition">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <p class="text-gray-500 text-sm font-bold uppercase">Issued Books</p>
+                                <p class="text-3xl font-bold text-gray-800 mt-1" th:text="${stats.activeIssued}">0</p>
+                            </div>
+                            <div class="bg-yellow-100 w-12 h-12 rounded-full flex items-center justify-center">
+                                <i class="fas fa-hand-holding text-yellow-600 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-sm p-6 border-l-4 border-red-500 hover:shadow-md transition">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <p class="text-gray-500 text-sm font-bold uppercase">Total Fines</p>
+                                <p class="text-3xl font-bold text-gray-800 mt-1">$<span th:text="${stats.totalFines}">0.00</span></p>
+                            </div>
+                            <div class="bg-red-100 w-12 h-12 rounded-full flex items-center justify-center">
+                                <i class="fas fa-exclamation-triangle text-red-600 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-white rounded-xl shadow-sm p-6 lg:col-span-2">
+                        <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                            <i class="fas fa-chart-bar text-blue-500 mr-2"></i> Monthly Borrowing Trends
+                        </h2>
+                        <canvas id="borrowChart" height="150"></canvas>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                            <i class="fas fa-chart-pie text-purple-500 mr-2"></i> Book Categories
+                        </h2>
+                        <canvas id="categoryChart" height="200"></canvas>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-xl font-bold text-gray-800 flex items-center">
+                            <i class="fas fa-history text-gray-500 mr-2"></i> Recent Activity
+                        </h2>
+                    </div>
+                    <div class="space-y-4">
+                        <p class="text-gray-500 italic">Feature coming soon...</p>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+</div>
+
+<script src="app.js"></script>
+
+<script th:inline="javascript">
+    /* Get data from Java Controller */
+    const catLabels = [[${stats.categoryLabels}]];
+    const catData = [[${stats.categoryData}]];
+
+    // 1. Doughnut Chart: Categories (Dynamic)
+    const ctx2 = document.getElementById('categoryChart').getContext('2d');
+    new Chart(ctx2, {
+        type: 'doughnut',
+        data: {
+            labels: catLabels,
+            datasets: [{
+                data: catData,
+                backgroundColor: [
+                    'rgba(59, 130, 246, 0.8)',  // Blue
+                    'rgba(139, 92, 246, 0.8)',  // Purple
+                    'rgba(245, 158, 11, 0.8)',  // Yellow
+                    'rgba(16, 185, 129, 0.8)',  // Green
+                    'rgba(239, 68, 68, 0.8)'    // Red
+                ],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            cutout: '70%',
+            plugins: {
+                legend: { position: 'bottom' }
+            }
+        }
+    });
+
+    // 2. Bar Chart (Keeping static data for aesthetic until historical data exists)
+    const ctx1 = document.getElementById('borrowChart').getContext('2d');
+    new Chart(ctx1, {
+        type: 'bar',
+        data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+            datasets: [{
+                label: 'Books Issued',
+                data: [45, 59, 80, 81, 56, 95],
+                backgroundColor: 'rgba(59, 130, 246, 0.6)',
+                borderColor: 'rgba(59, 130, 246, 1)',
+                borderWidth: 1,
+                borderRadius: 5
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { position: 'top' } },
+            scales: { y: { beginAtZero: true } }
+        }
+    });
+</script>
+</body>
+</html>

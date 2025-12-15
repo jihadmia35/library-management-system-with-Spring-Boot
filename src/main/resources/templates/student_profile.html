@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System - Student Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50">
+<div class="flex h-screen overflow-hidden">
+    <aside class="w-64 bg-gray-800 text-white flex-shrink-0 flex flex-col justify-between">
+        <div class="p-6">
+            <div class="flex items-center space-x-3 mb-8">
+                <i class="fas fa-book-reader text-3xl text-blue-400"></i>
+                <h1 class="text-xl font-bold">Library System</h1>
+            </div>
+            <nav class="space-y-2">
+                <a href="/" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-700 transition">
+                    <i class="fas fa-home text-lg"></i><span class="font-medium">Dashboard</span>
+                </a>
+                <a href="/books" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-700 transition">
+                    <i class="fas fa-book text-lg"></i><span class="font-medium">Books</span>
+                </a>
+                <a href="/members" class="flex items-center space-x-3 px-4 py-3 rounded-lg bg-blue-600 hover:bg-gray-700 transition">
+                    <i class="fas fa-users text-lg"></i><span class="font-medium">Members</span>
+                </a>
+                <a href="/vendors" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-700 transition">
+                    <i class="fas fa-truck text-lg"></i><span class="font-medium">Vendors</span>
+                </a>
+                <a href="/issued" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-700 transition">
+                    <i class="fas fa-hand-holding text-lg"></i><span class="font-medium">Issued Books</span>
+                </a>
+            </nav>
+        </div>
+        <div class="p-6 border-t border-gray-700">
+            <a href="/logout" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-red-600 text-gray-300 hover:text-white transition">
+                <i class="fas fa-sign-out-alt text-lg w-6 text-center"></i>
+                <span class="font-medium">Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col overflow-hidden">
+        <header class="bg-white shadow-sm border-b px-6 py-4">
+            <h2 class="text-xl font-semibold text-gray-800">Student Profile</h2>
+        </header>
+
+        <main class="flex-1 overflow-y-auto p-6">
+            <div class="max-w-7xl mx-auto">
+                <a href="/members" class="text-gray-600 hover:text-gray-900 mb-4 inline-block">
+                    <i class="fas fa-arrow-left"></i> Back to Members
+                </a>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white rounded-lg shadow-md p-6 md:col-span-1 h-fit">
+                        <div class="text-center mb-6">
+                            <div class="w-24 h-24 bg-gray-200 rounded-full mx-auto mb-4 flex items-center justify-center">
+                                <i class="fas fa-user text-4xl text-gray-400"></i>
+                            </div>
+                            <h2 class="text-2xl font-bold text-gray-800" th:text="${member.name}">User Name</h2>
+                            <p class="text-gray-500">ID: #<span th:text="${member.id}">001</span></p>
+                        </div>
+                        <div class="border-t pt-4 space-y-3">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Email:</span>
+                                <span class="font-semibold" th:text="${member.email}">email@example.com</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Phone:</span>
+                                <span class="font-semibold" th:text="${member.phone}">555-0101</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Status:</span>
+                                <span class="font-semibold capitalize" th:text="${member.status}">Active</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Total Fines:</span>
+                                <span class="font-bold text-red-600" th:text="${'$' + totalFines}">$15.00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="md:col-span-2 space-y-6">
+                        <div class="bg-white rounded-lg shadow-md p-6">
+                            <h3 class="text-lg font-bold text-gray-800 mb-4">Issued Books History</h3>
+                            <table class="w-full">
+                                <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-4 py-2 text-left text-xs font-semibold text-gray-600">Book</th>
+                                    <th class="px-4 py-2 text-left text-xs font-semibold text-gray-600">Return Date</th>
+                                    <th class="px-4 py-2 text-left text-xs font-semibold text-gray-600">Fine</th>
+                                    <th class="px-4 py-2 text-left text-xs font-semibold text-gray-600">Status</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr class="border-b" th:each="book : ${issuedBooks}">
+                                    <td class="px-4 py-3" th:text="${book.books.title}">Book Name</td>
+                                    <td class="px-4 py-3"
+                                        th:classappend="${book.status == 'Overdue'} ? 'text-red-600 font-bold' : ''"
+                                        th:text="${book.return_due_date}">2025-01-01</td>
+                                    <td class="px-4 py-3" th:text="${book.lateFee > 0 ? '$' + book.lateFee : '-'}"></td>
+                                    <td class="px-4 py-3">
+                                        <span th:if="${book.status == 'Overdue'}" class="bg-red-100 text-red-800 px-2 py-1 rounded text-xs">Overdue</span>
+                                        <span th:if="${book.status == 'Issued'}" class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">Issued</span>
+                                        <span th:if="${book.status == 'Returned'}" class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs">Returned</span>
+                                        <span th:if="${book.status == 'Lost'}" class="bg-gray-100 text-gray-800 px-2 py-1 rounded text-xs">Lost</span>
+                                    </td>
+                                </tr>
+                                <tr th:if="${#lists.isEmpty(issuedBooks)}">
+                                    <td colspan="4" class="px-4 py-3 text-center text-gray-500">No history found.</td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+</body>
+</html>
