@@ -17,37 +17,35 @@ import java.util.List;
 public class VendorsController {
 
     private final VendorService vendorService;
-    VendorsController(VendorService vendorService){
+
+    VendorsController(VendorService vendorService) {
         this.vendorService = vendorService;
     }
 
     @GetMapping("vendors")
-    public String vendors(Model model,  HttpSession session){
-        if(session.getAttribute("name") == null) {
-            return "redirect:/login";
-        }
+    public String vendors(Model model) {
         List<Vendors> vendorsList = vendorService.loadVendors();
         model.addAttribute("vendorsList", vendorsList);
-        model.addAttribute("dto", new VendorDto("", "", "",""));
+        model.addAttribute("dto", new VendorDto("", "", "", ""));
 
         model.addAttribute("vendor", new Vendors());
         return "vendors";
     }
 
     @PostMapping("vendors")
-    public String addVendors(@ModelAttribute VendorDto dto){
+    public String addVendors(@ModelAttribute VendorDto dto) {
         vendorService.addVendor(dto);
         return "redirect:/vendors";
     }
 
     @PostMapping("vendors/update")
-    public String updateVendor(@ModelAttribute Vendors vendor){
+    public String updateVendor(@ModelAttribute Vendors vendor) {
         vendorService.updateVendor(vendor);
         return "redirect:/vendors";
     }
 
     @GetMapping("vendors/delete")
-    public String deleteVendor(@RequestParam int id){
+    public String deleteVendor(@RequestParam int id) {
         vendorService.deleteVendor(id);
         return "redirect:/vendors";
     }

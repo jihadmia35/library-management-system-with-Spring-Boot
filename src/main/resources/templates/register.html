@@ -31,7 +31,15 @@
                 <p class="text-gray-500 mt-2">Start your journey with us</p>
             </div>
 
-            <form action="login.html" class="space-y-5" method="post"  th:action="@{register}" th:object="${dto}">
+            <!-- Error Alerts -->
+            <div th:if="${param.error == 'password_mismatch'}" class="p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400" role="alert">
+                <span class="font-medium">Error!</span> Passwords do not match.
+            </div>
+            <div th:if="${param.error == 'email_exists'}" class="p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400" role="alert">
+                <span class="font-medium">Error!</span> Email already exists.
+            </div>
+
+            <form class="space-y-5" method="post" th:action="@{/register}" th:object="${dto}">
                 <!-- Full Name -->
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
@@ -43,16 +51,16 @@
                     </div>
                 </div>
 
-                <!-- Student ID -->
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Student / Admin ID</label>
-                    <div class="relative">
-                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                            <i class="fas fa-id-card text-gray-400"></i>
-                        </div>
-                        <input th:field="*{id}" type="text" placeholder="2023001" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none transition">
-                    </div>
-                </div>
+<!--                &lt;!&ndash; Student ID &ndash;&gt;-->
+<!--                <div>-->
+<!--                    <label class="block text-sm font-medium text-gray-700 mb-1">Student / Admin ID</label>-->
+<!--                    <div class="relative">-->
+<!--                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">-->
+<!--                            <i class="fas fa-id-card text-gray-400"></i>-->
+<!--                        </div>-->
+<!--                        <input th:field="*{id}" type="text" placeholder="2023001" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none transition">-->
+<!--                    </div>-->
+<!--                </div>-->
 
                 <!-- Email -->
                 <div>
@@ -106,7 +114,7 @@
             <!-- Login Link -->
             <p class="mt-8 text-center text-sm text-gray-600">
                 Already have an account?
-                <a href="login.html" class="font-medium text-green-600 hover:text-green-500">Log in</a>
+                <a th:href="@{/login}" class="font-medium text-green-600 hover:text-green-500">Log in</a>
             </p>
         </div>
     </div>

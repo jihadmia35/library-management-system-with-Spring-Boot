@@ -17,16 +17,17 @@ public class DashboardController {
         this.dashboardService = dashboardService;
     }
 
-    @GetMapping("/")
-    public String dashboard(HttpSession session, Model model) {
-        // 1. Check Login
-        if(session.getAttribute("name") == null) {
-            return "redirect:/login";
-        }
+    @GetMapping({"/","dashboard"})
+    public String dashboard(java.security.Principal principal, Model model) {
+        // 1. Get User Name from Spring Security
+        String email = principal.getName();
 
-        // 2. Add User Name
-        String username = (String) session.getAttribute("name");
-        model.addAttribute("name", username);
+        // You might want to fetch the full name from the DB using the email if needed
+        // For now, let's just show the email or fetch the user
+        // User user = userService.get(email);
+        // model.addAttribute("name", user.getFullName());
+
+        model.addAttribute("name", email); // or fetch full name via service
 
         // 3. Fetch Database Stats
         DashboardDto stats = dashboardService.getDashboardStats();
@@ -35,14 +36,16 @@ public class DashboardController {
         return "dashboard";
     }
 
-    @GetMapping("logout")
-    public String logout(HttpSession session) {
-        session.invalidate();
-        return "redirect:/login";
-    }
+    // Logout is handled by Spring Security now, so this method can be removed or
+    // kept as a fallback redirects
+    // But since we configured /logout in SecurityConfig, we don't strictly need
+    // this.
+    // However, if we keep it, it should just redirect or be removed to avoid
+    // conflicts.
+    // Best to remove it as SecurityConfig handles /logout POST.
 
     @GetMapping("student_profile")
-    public String studentProfile(){
+    public String studentProfile() {
         return "student_profile";
     }
 }

@@ -9,15 +9,18 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
+@Table(name = "issued_books")
 public class IssuedBooks {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
 
     @ManyToOne
+    @JoinColumn(name = "book_id")
     Books books;
 
     @ManyToOne
+    @JoinColumn(name = "member_id")
     Members member;
 
     private String issued_date;
@@ -26,7 +29,8 @@ public class IssuedBooks {
     private String status;
     private double lateFee;
 
-    public IssuedBooks(Books books, Members member, String issued_date, String return_due_date, String returned_at, String status, double lateFee) {
+    public IssuedBooks(Books books, Members member, String issued_date, String return_due_date, String returned_at,
+            String status, double lateFee) {
         this.books = books;
         this.member = member;
         this.issued_date = issued_date;

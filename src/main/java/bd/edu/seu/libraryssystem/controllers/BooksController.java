@@ -27,7 +27,6 @@ public class BooksController {
         this.vendorService = vendorService;
     }
 
-
     @PostMapping("books/update")
     public String updateBook(@ModelAttribute BookDto dto) {
         booksService.updateBook(dto);
@@ -35,7 +34,7 @@ public class BooksController {
     }
 
     @PostMapping("books")
-    public String saveBook(@ModelAttribute BookDto dto){
+    public String saveBook(@ModelAttribute BookDto dto) {
         booksService.addBook(dto);
         return "redirect:/books";
     }
@@ -47,10 +46,7 @@ public class BooksController {
     }
 
     @GetMapping("books")
-    public String books(Model model, HttpSession session) {
-        if(session.getAttribute("name") == null){
-            return "redirect:/login";
-        }
+    public String books(Model model) {
         List<Books> booksList = booksService.getBooks();
         List<Vendors> vendorsList = vendorService.loadVendors();
         model.addAttribute("booksList", booksList);

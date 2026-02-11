@@ -18,16 +18,14 @@ import java.util.List;
 public class MembersController {
 
     private MembersService membersService;
-    MembersController(MembersService membersService){
+
+    MembersController(MembersService membersService) {
         this.membersService = membersService;
     }
 
     // Page: List of Members
     @GetMapping("/members")
-    public String members(Model model, HttpSession session){
-        if(session.getAttribute("name") == null) {
-            return "redirect:/login";
-        }
+    public String members(Model model) {
         List<Members> membersList = membersService.loadMembers();
         model.addAttribute("membersList", membersList);
         // Empty DTO for the 'Add Member' modal
@@ -37,7 +35,7 @@ public class MembersController {
 
     // Action: Save (Create or Update)
     @PostMapping("/members/save")
-    public String saveMember(@ModelAttribute MembersDto dto){
+    public String saveMember(@ModelAttribute MembersDto dto) {
         // If ID exists, it's an edit. If null, it's new.
         if (dto.id() != null && dto.id() > 0) {
             membersService.updateMember(dto);
@@ -49,14 +47,14 @@ public class MembersController {
 
     // Action: Delete
     @GetMapping("/members/delete/{id}")
-    public String deleteMember(@PathVariable int id){
+    public String deleteMember(@PathVariable int id) {
         membersService.deleteMember(id);
         return "redirect:/members";
     }
 
     // Page: Student Profile
     @GetMapping("/members/profile/{id}")
-    public String memberProfile(@PathVariable int id, Model model){
+    public String memberProfile(@PathVariable int id, Model model) {
         // 1. Get Member Details
         Members member = membersService.getMemberById(id);
 
@@ -73,4 +71,3 @@ public class MembersController {
         return "student_profile";
     }
 }
-
