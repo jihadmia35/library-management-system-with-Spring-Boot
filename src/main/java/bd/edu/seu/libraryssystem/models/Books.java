@@ -11,6 +11,7 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
+@Table(name = "books")
 public class Books {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -29,8 +30,8 @@ public class Books {
     @OneToMany(mappedBy = "books")
     private List<IssuedBooks> issuedBooks;
 
-
-    public Books(String title, String author, String category, Double price, String status, Vendors vendors, List<IssuedBooks> issuedBooks) {
+    public Books(String title, String author, String category, Double price, String status, Vendors vendors,
+            List<IssuedBooks> issuedBooks) {
         this.title = title;
         this.author = author;
         this.category = category;

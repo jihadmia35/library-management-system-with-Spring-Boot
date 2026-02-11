@@ -32,18 +32,16 @@
             </div>
 
 
-            <div th:if="${param.failed}" id="alert-warning" class="flex items-start gap-3 p-4 mb-4 text-yellow-800 bg-yellow-100 border border-yellow-300 rounded-lg">
-                <!-- Icon -->
+            <div th:if="${param.failed}" id="alert-warning" class="flex items-start gap-3 p-4 mb-4 text-red-800 bg-red-100 border border-red-300 rounded-lg">
                 <span class="text-xl">⚠️</span>
-                <!-- Message -->
-                <span class="flex-1">
-                    This is a warning dismissible alert — check it out!
-                </span>
+                <span class="flex-1">Invalid email or password.</span>
+            </div>
+            <div th:if="${param.success}" id="alert-success" class="flex items-start gap-3 p-4 mb-4 text-green-800 bg-green-100 border border-green-300 rounded-lg">
+                <span class="text-xl">✅</span>
+                <span class="flex-1">Account created successfully! Please sign in.</span>
             </div>
 
-
-
-            <form method="post" th:action="@{login}" th:object="${dto}" class="space-y-6">
+            <form method="post" th:action="@{/login}" th:object="${dto}" class="space-y-6">
                 <!-- Email Input -->
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
@@ -86,7 +84,7 @@
             <!-- Register Link -->
             <p class="mt-8 text-center text-sm text-gray-600">
                 Don't have an account?
-                <a href="registerl" class="font-medium text-blue-600 hover:text-blue-500">Create Account</a>
+                <a th:href="@{/register}" class="font-medium text-blue-600 hover:text-blue-500">Create Account</a>
             </p>
         </div>
     </div>

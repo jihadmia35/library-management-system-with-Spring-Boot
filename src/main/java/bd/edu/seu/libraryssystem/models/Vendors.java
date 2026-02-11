@@ -11,6 +11,7 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
+@Table(name = "vendors")
 public class Vendors {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

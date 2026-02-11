@@ -23,31 +23,31 @@ public class IssuedBooksController {
     private final IssuedBooksService issuedBooksService;
     private final MembersService membersService;
     private final BooksService booksService;
-    public IssuedBooksController(IssuedBooksService issuedBooksService, MembersService membersService, BooksService booksService) {
+
+    public IssuedBooksController(IssuedBooksService issuedBooksService, MembersService membersService,
+            BooksService booksService) {
         this.issuedBooksService = issuedBooksService;
         this.membersService = membersService;
         this.booksService = booksService;
     }
 
     @GetMapping("issued")
-    public String issued(Model model, HttpSession session) {
-        if(session.getAttribute("name") == null) {
-            return "redirect:/login";
-        }
+    public String issued(Model model) {
         List<Members> membersList = membersService.loadMembers();
         List<IssuedBooks> issuedBooks = issuedBooksService.getIssuedBooks();
         List<Books> booksList = booksService.getBooks();
         model.addAttribute("issuedBooksList", issuedBooks);
         model.addAttribute("membersList", membersList);
         model.addAttribute("booksList", booksList);
-//        for(IssuedBooks issuedBook : issuedBooks){
-//            System.out.println(issuedBook);
-//        }
+        // for(IssuedBooks issuedBook : issuedBooks){
+        // System.out.println(issuedBook);
+        // }
         return "issued";
     }
 
     @PostMapping("issued")
-    public String issueBook(@RequestParam("book_id") int bookId, @RequestParam("member_id") int memberId, @RequestParam("return_due_date") String dueDate) {
+    public String issueBook(@RequestParam("book_id") int bookId, @RequestParam("member_id") int memberId,
+            @RequestParam("return_due_date") String dueDate) {
         issuedBooksService.addIssue(bookId, memberId, dueDate);
         return "redirect:/issued";
     }
@@ -59,4 +59,3 @@ public class IssuedBooksController {
     }
 
 }
-
